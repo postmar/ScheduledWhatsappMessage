@@ -1,18 +1,30 @@
-/**
- * Define the type of repetition able to scheduled
- */
 export type RecurrenceType = 'once' | 'daily' | 'weekly' | 'monthly';
 
-/**
- * Represent the only message in queue
- */
+export type MessageStatus =
+  | 'pending'    // waiting for the time
+  | 'sending'    // sending to the destine
+  | 'sent'       // sent to user
+  | 'failed'     // re-tries unable
+  | 'cancelled'; // cancelled by the user
+
 export interface ScheduledMessage {
-  /** Number destined in JID format Whatsapp (ej: "519876409321@s.whatsapp.net") */
-  recipient: string;
-  /** Message content of the message */
+  id: string;                 // example: crypto.randomUUID()
+  recipient: string;          // example: JID: "51987654321@s.whatsapp.net"
   message: string;
-  /** Time for send the message in Unix estimated */
-  scheduledAt: number;
-  /** Sending frenquency */
+  scheduledAt: number;        // epoch ms in UTC (always)
+  timezone: string;           // example: IANA: "America/Lima"
   recurrence: RecurrenceType;
+  recurrenceEndAt?: number;   // example: "optional", epoch ms
+  status: MessageStatus;
+  attempts: number;
+  lastError?: string;
+  createdAt: number;
+  updatedAt: number;
+  sentAt?: number;
 }
+
+// what ask the user, and the rest what the system generates
+export type NewScheduledMessage = Pick<
+  ScheduledMessage,
+  'recipient' | 'message' | 'scheduledAt' | 'timezone' | 'recurrence' | 'recurrenceEndAt'
+>;

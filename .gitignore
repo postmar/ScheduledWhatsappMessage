@@ -1,5 +1,9 @@
+#Ignore those
 node_modules/
 auth_info/
 data/
 .env
 dist/
+
+#Keep these
+!.env.example
