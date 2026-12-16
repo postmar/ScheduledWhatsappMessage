@@ -1,8 +1,22 @@
+import fs from "node:fs/promises";
+import { AppConfig, loadConfig } from "./config.js";
+
 /** Create dataDir if doesn't exists. call at the start. */
-export function initStorage(): Promise<void>;
+export async function initStorage(config: AppConfig): Promise<void> {
+    try {
+        const targetDir = config.dataDir || './data';
+    // Creates the folder (from .env or './data') and does nothing if it already exists
+        await fs.mkdir(targetDir, {recursive: true})
+    } catch (Error) {
+        console.error("No fue posible crear una carpeta y inicializar el almacenamiento: ", Error);
+        throw Error; // avoids the app from stoping
+    }
+}
 
 /** All the message (for history). */
-export function listMessages(filter?: { status?: MessageStatus }): Promise<ScheduledMessage[]>;
+export function listMessages(filter?: { status?: MessageStatus }): Promise<ScheduledMessage[]> {
+    
+}
 
 /** A message for id, or null. */
 export function getMessage(id: string): Promise<ScheduledMessage | null>;

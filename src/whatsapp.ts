@@ -3,11 +3,11 @@ import type { WASocket } from '@whiskeysockets/baileys';
 export type WhatsAppStatus = 'connecting' | 'qr' | 'open' | 'closed';
 
 export interface WhatsAppClient {
-  connect(): Promise<void>;                 // create socket, show QR
-  waitUntilReady(timeoutMs?: number): Promise<void>; // resolves when status === 'open'
+  connect(): Promise<void>;                             // create socket, show QR
+  waitUntilReady(timeoutMs?: number): Promise<void>;    // resolves when status === 'open'
   sendText(recipient: string, text: string): Promise<void>;
   getStatus(): WhatsAppStatus;
-  disconnect(): Promise<void>;              // logout/clean close
+  disconnect(): Promise<void>;                          // logout/clean close
 }
 
 export function createWhatsAppClient(config: AppConfig): WhatsAppClient;
