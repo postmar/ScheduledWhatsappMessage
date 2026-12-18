@@ -1,4 +1,4 @@
-export type RecurrenceType = 'once' | 'daily' | 'weekly' | 'monthly';
+bexport type RecurrenceType = 'once' | 'daily' | 'weekly' | 'monthly';
 
 export type MessageStatus =
   | 'pending'    // waiting for the time
