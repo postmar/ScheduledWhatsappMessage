@@ -1,4 +1,4 @@
-bexport type RecurrenceType = 'once' | 'daily' | 'weekly' | 'monthly';
+export type RecurrenceType = 'once' | 'daily' | 'weekly' | 'monthly';
 
 export type MessageStatus =
   | 'pending'    // waiting for the time
@@ -12,7 +12,7 @@ export interface ScheduledMessage {
   recipient: string;          // example: JID: "51987654321@s.whatsapp.net"
   message: string;
   scheduledAt: number;        // epoch ms in UTC (always)
-  timezone: string;           // example: IANA: "America/Lima"
+  timezone: string;           // example: IANA: "Europe/Madrid"
   recurrence: RecurrenceType;
   recurrenceEndAt?: number;   // example: "optional", epoch ms
   status: MessageStatus;

@@ -14,7 +14,7 @@ export interface AppConfig {
 export function loadConfig(): AppConfig {
   const authDir = process.env.AUTH_DIR?.trim() || './auth_info';
   const dataDir = process.env.DATA_DIR?.trim() || './data';
-  const timezone = process.env.DEFAULT_TIMEZONE?.trim() || 'America/Lima';
+  const timezone = process.env.DEFAULT_TIMEZONE?.trim() || 'Europe/Madrid';
   const logLevel = process.env.LOG_LEVEL?.trim() || 'info';
 
   const maxAttempts = Number(process.env.MAX_ATTEMPTS ?? 3);

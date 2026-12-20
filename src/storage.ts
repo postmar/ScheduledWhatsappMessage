@@ -136,7 +136,7 @@ export async function patchMessage(
     const messages = await readAll();
     const index = messages.findIndex((msg) => msg.id === id);
 
-    if (index === -1) return;
+    if (index === -1) { return };
 
     updated = {
       ...messages[index],
