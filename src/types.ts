@@ -1,4 +1,5 @@
-export type RecurrenceType = 'once' | 'daily' | 'weekly' | 'monthly';
+export const RECURRENCE_TYPES = ['once', 'daily', 'weekly', 'monthly'] as const;
+export type RecurrenceType = (typeof RECURRENCE_TYPES)[number]; //in list
 
 export type MessageStatus =
   | 'pending'    // waiting for the time

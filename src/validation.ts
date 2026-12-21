@@ -1,6 +1,6 @@
-import { WASocket } from "@whiskeysockets/baileys";
 import { DateTime } from "luxon";
 
+import { RECURRENCE_TYPES, RecurrenceType } from "./types.js";
 import type { NewScheduledMessage } from "./types.js";
 
 /** "51987654321" -> "51987654321@s.whatsapp.net". Only digits + JID. throws if invalid. */
@@ -12,17 +12,6 @@ export function normalizeJid(input: string): string {
   } catch (error) {
     return "";
   }
-}
-
-/** true if Whatsapp number exists (use sock.onWhatsApp). */
-export async function isValidWhatsAppNumber(sock: WASocket, phone: string): Promise<boolean> {
-  const results = await sock.onWhatsApp(phone);
-  const user = results?.[0];
-
-  if (user?.exists) {
-    return true;
-  }
-  return false;
 }
 
 /** Convert "2026-12-20" + "09:30" + "America/City" to epoch ms UTC. "it uses Luxon-DateTime"*/
@@ -39,19 +28,36 @@ export function parseDateTime(date: string, time: string, timezone: string): num
 }
 
 /** Valid all the input. throws Err with a clear message if wrong. */
-
 export function validateNewMessage(input: NewScheduledMessage): void {
-  try {
-    if (input.recipient) {
-      //use an alternative
-      
-      
-      throw new Error(`recipient is null`);
+  // 1. recipient not empty
+    if (!input.recipient || input.recipient.trim() === "") {
+      throw new Error("El destinatario (recipient) no puede estar vacío.");
     }
-    if (input.scheduledAt > Date.now()) {
-      throw new Error(`scheduledAt is way more longer than the current date`);
+  
+    // 2. message.trim() not empty
+    if (!input.message || input.message.trim() === "") {
+      throw new Error("El mensaje no puede estar vacío.");
     }
-  } catch (Error) {
-    return;
+  
+    // 3. scheduledAt finite and scheduletAt > Date.now()
+    if (!Number.isFinite(input.scheduledAt) || input.scheduledAt <= Date.now()) {
+      throw new Error("La fecha programada (scheduledAt) debe ser un número válido en el futuro.");
+    }
+  
+    // 4. recurrence ∈ once|daily|weekly|monthly
+    if (!RECURRENCE_TYPES.includes(input.recurrence)) {
+      throw new Error("La recurrencia debe ser 'once', 'daily', 'weekly' o 'monthly'.");
+    }
+  
+    // 5. timezone válida con Luxon
+    if (!input.timezone || !DateTime.now().setZone(input.timezone).isValid) {
+      throw new Error(`La zona horaria '${input.timezone}' no es válida.`);
+    }
+  
+    // 6. Si hay recurrenceEndAt, debe ser > scheduledAt
+    if (input.recurrenceEndAt !== undefined && input.recurrenceEndAt !== null) {
+      if (!Number.isFinite(input.recurrenceEndAt) || input.recurrenceEndAt <= input.scheduledAt) {
+        throw new Error("La fecha de fin de recurrencia (recurrenceEndAt) debe ser mayor a scheduledAt.");
+      }
   }
 }
